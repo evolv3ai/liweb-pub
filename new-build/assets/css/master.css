@@ -43,6 +43,7 @@ Author:         https://themeforest.net/user/designsninja/portfolio
 .text-primary{color: var(--primary)!important;}
 .btn-primary{background-color: var(--primary)!important;border-color: var(--primary)!important;border-radius: 0;}
 .border-primary{border-color: var(--primary)!important;}
+.bg-primary{background-color: var(--primary)!important;}
 .bg-dark{background-color: var(--dark)!important;}
 .bg-light-dark{background-color: var(--light-dark)!important;}
 
