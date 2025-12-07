@@ -33,7 +33,9 @@ Author:         https://themeforest.net/user/designsninja/portfolio
 
 /*  =========== Variables =========== */
 :root {
-    --primary: #FDC830;
+    --primary: #8B1A1A;
+    --primary-light: #A52A2A;
+    --gold: #D4A84B;
     --light: #F8F8F8;
     --dark: #111212;
     --light-dark:#161616;
@@ -669,6 +671,124 @@ input:-ms-input-placeholder {
 
 .map-style{
     height: 450px;
+}
+
+
+/*  =========== Larry's Interiors Custom Styles =========== */
+
+/* Gold text for service icons */
+.text-gold {
+    color: var(--gold) !important;
+}
+
+/* Service icon items */
+.service-icon-item {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.service-icon-item:hover {
+    transform: translateY(-5px);
+}
+.service-icon-item:hover .text-gold {
+    color: var(--primary) !important;
+}
+.service-icon-item h5 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Product cards with overlay */
+.product-card {
+    overflow: hidden;
+    text-decoration: none;
+}
+.product-card img {
+    transition: transform 0.3s ease;
+}
+.product-card:hover img {
+    transform: scale(1.05);
+}
+.product-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    text-align: center;
+}
+.product-overlay h4 {
+    font-size: 18px;
+    margin: 0;
+}
+
+/* Client cards */
+.client-card {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.client-card:hover {
+    transform: translateY(-5px);
+}
+.client-img-wrap {
+    height: 150px;
+    overflow: hidden;
+}
+.client-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.client-card:hover .client-img-wrap img {
+    transform: scale(1.05);
+}
+
+/* Blog items */
+.blog-item {
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.blog-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.blog-item h4 {
+    font-size: 20px;
+    line-height: 1.4;
+}
+.blog-item p {
+    font-size: 14px;
+}
+
+/* Years badge in footer */
+.years-badge {
+    border: 2px solid var(--primary);
+}
+
+/* Client logos */
+.client-logo {
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+.client-logo:hover {
+    filter: grayscale(0%) !important;
+    opacity: 1;
+}
+
+/* Skyline decoration */
+.skyline-decoration {
+    height: 80px;
+    background: url('../img/skyline.png') repeat-x bottom;
+    background-size: contain;
+    opacity: 0.1;
+    margin-top: 20px;
+}
+
+/* Button outline light hover */
+.btn-outline-light:hover {
+    background: var(--light) !important;
+    color: var(--primary) !important;
 }
 
 /*  =========== Margins =========== */
