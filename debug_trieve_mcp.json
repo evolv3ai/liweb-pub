@@ -1,0 +1,22 @@
+{
+  "timestamp": "2025-12-08T16:27:50.299Z",
+  "commandLineArgs": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "d:\\mcp\\trieve-mcp-server\\build\\index.js"
+  ],
+  "parsedArgs": {
+    "apiKey": "",
+    "organizationId": "",
+    "datasetId": ""
+  },
+  "envVars": {
+    "TRIEVE_API_KEY": "SET",
+    "TRIEVE_ORGANIZATION_ID": "97e6814e-ea53-485f-82e0-60f315aefd1c",
+    "TRIEVE_DATASET_ID": "7f691efe-3672-4f5f-83e7-326ce8857386"
+  },
+  "finalValues": {
+    "TRIEVE_API_KEY": "SET",
+    "TRIEVE_ORGANIZATION_ID": "97e6814e-ea53-485f-82e0-60f315aefd1c",
+    "TRIEVE_DATASET_ID": "7f691efe-3672-4f5f-83e7-326ce8857386"
+  }
+}
