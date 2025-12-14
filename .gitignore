@@ -28,3 +28,6 @@ node_modules/
 # Local env
 .env
 .env.local
+
+# Large files (exceed GitHub 100MB limit)
+new-larrysinteriors-com/Assets/Project Gallery/Modules/*.psd
