@@ -47,6 +47,21 @@ Author:         https://themeforest.net/user/designsninja/portfolio
 .bg-dark{background-color: var(--dark)!important;}
 .bg-light-dark{background-color: var(--light-dark)!important;}
 
+/* Dark text on light backgrounds */
+.bg-light,
+.bg-light p,
+.bg-light li {
+    color: var(--dark) !important;
+}
+.bg-light h1,
+.bg-light h2,
+.bg-light h3,
+.bg-light h4,
+.bg-light h5,
+.bg-light h6 {
+    color: var(--dark) !important;
+}
+
 /*  =========== General =========== */
 body{
     font-family: "DM Sans", sans-serif;
