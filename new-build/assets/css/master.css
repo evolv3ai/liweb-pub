@@ -47,19 +47,47 @@ Author:         https://themeforest.net/user/designsninja/portfolio
 .bg-dark{background-color: var(--dark)!important;}
 .bg-light-dark{background-color: var(--light-dark)!important;}
 
-/* Dark text on light backgrounds */
-.bg-light,
-.bg-light p,
-.bg-light li {
-    color: var(--dark) !important;
+/* Dark text on light backgrounds (excluding nested dark containers) */
+.bg-light {
+    color: var(--dark);
 }
-.bg-light h1,
-.bg-light h2,
-.bg-light h3,
-.bg-light h4,
-.bg-light h5,
-.bg-light h6 {
-    color: var(--dark) !important;
+.bg-light > .container,
+.bg-light > .container > .row,
+.bg-light > .container > .text-center,
+.bg-light > .container > .row > div {
+    color: var(--dark);
+}
+.bg-light > .container p,
+.bg-light > .container > .text-center p,
+.bg-light > .container > .row > div > p,
+.bg-light > .container > .row > div > .col-lg-6 p {
+    color: var(--dark);
+}
+.bg-light > .container h1,
+.bg-light > .container h2,
+.bg-light > .container h3,
+.bg-light > .container h4,
+.bg-light > .container h5,
+.bg-light > .container h6,
+.bg-light > .container > .text-center h1,
+.bg-light > .container > .row > div > h1,
+.bg-light > .container > .row > div > h5 {
+    color: var(--dark);
+}
+
+/* Ensure dark containers keep light text even inside bg-light */
+.bg-dark,
+.bg-dark p,
+.bg-dark h1,
+.bg-dark h2,
+.bg-dark h3,
+.bg-dark h4,
+.bg-dark h5,
+.bg-dark h6 {
+    color: var(--light) !important;
+}
+.bg-dark .text-light {
+    color: var(--light) !important;
 }
 
 /*  =========== General =========== */
