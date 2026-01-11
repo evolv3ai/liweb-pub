@@ -38,18 +38,21 @@
             return false;
         });
 
-        // Desktop: Make dropdown parent links clickable (navigate instead of toggle)
-        // Mobile uses the "Our Products/Services/Clients" links inside dropdown
-        // Using capture phase to intercept before Bootstrap's delegated handler
-        document.querySelectorAll('.navbar .nav-link.dropdown-toggle').forEach(function(link) {
-            link.addEventListener('click', function(e) {
-                if (window.innerWidth >= 992) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    window.location.href = this.getAttribute('href');
+        // Desktop: Remove data-bs-toggle so dropdown links navigate normally
+        // CSS hover handles showing dropdown on desktop
+        // Mobile keeps data-bs-toggle for tap-to-open behavior
+        function updateDropdownBehavior() {
+            var isDesktop = window.innerWidth >= 992;
+            document.querySelectorAll('.navbar .nav-link.dropdown-toggle').forEach(function(link) {
+                if (isDesktop) {
+                    link.removeAttribute('data-bs-toggle');
+                } else {
+                    link.setAttribute('data-bs-toggle', 'dropdown');
                 }
-            }, true); // capture phase
-        });
+            });
+        }
+        updateDropdownBehavior();
+        $(window).on('resize', updateDropdownBehavior);
 
         // Facts counter
         $('[data-toggle="counter-up"]').counterUp({
