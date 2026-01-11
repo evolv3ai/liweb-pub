@@ -38,21 +38,18 @@
             return false;
         });
 
-        // Desktop: Remove data-bs-toggle so dropdown links navigate normally
+        // Desktop: Dispose Bootstrap dropdown so links navigate normally
         // CSS hover handles showing dropdown on desktop
-        // Mobile keeps data-bs-toggle for tap-to-open behavior
-        function updateDropdownBehavior() {
-            var isDesktop = window.innerWidth >= 992;
+        // Mobile keeps dropdown behavior for tap-to-open
+        if (window.innerWidth >= 992) {
             document.querySelectorAll('.navbar .nav-link.dropdown-toggle').forEach(function(link) {
-                if (isDesktop) {
-                    link.removeAttribute('data-bs-toggle');
-                } else {
-                    link.setAttribute('data-bs-toggle', 'dropdown');
+                var dropdown = bootstrap.Dropdown.getInstance(link);
+                if (dropdown) {
+                    dropdown.dispose();
                 }
+                link.removeAttribute('data-bs-toggle');
             });
         }
-        updateDropdownBehavior();
-        $(window).on('resize', updateDropdownBehavior);
 
         // Facts counter
         $('[data-toggle="counter-up"]').counterUp({

@@ -749,3 +749,161 @@ const results = await batchOptimize('./photos/*.jpg', './optimized', {
 8. **Use `withoutEnlargement`** to prevent upscaling artifacts
 9. **Validate uploads** - check format before processing
 10. **Keep metadata** when needed with `keepMetadata()`
+
+---
+
+## Larry's Interiors Image Workflow
+
+This project uses Sharp for replacing stock template images with client-supplied photos. See `IMAGE-DECISION-TABLE.md` for the complete image mapping.
+
+### Command Format
+
+```
+[ID]-[Option] [crop position]
+```
+
+**Examples:**
+- `A1-B bottom` → Homepage carousel-1, Thomas Hotel image, crop from bottom
+- `A4-A center` → Homepage team-1, option A, center crop
+- `B3-A attention` → About page "Locally Owned", option A, smart attention crop
+
+**Crop positions:** `top` | `center` | `bottom` | `left` | `right` | `attention` | `entropy`
+
+### Full Workflow Steps
+
+When processing a command like `A4-B bottom`:
+
+1. **Read source** from `new-larrysinteriors-com/Assets/Project Gallery/` (NEVER modify originals)
+2. **Resize/crop** to target dimensions with specified crop position
+3. **Export** with SEO-friendly name to `new-build/assets/img/`
+4. **Update HTML** in the corresponding page file to reference new image
+
+**Example:**
+| Step | Value |
+|------|-------|
+| Command | `A4-B bottom` |
+| Source | `zKayla Hall Photos/925A9253.jpg` |
+| Target size | 300×300 |
+| Output | `new-build/assets/img/homepage-who-we-serve-general-contractor.webp` |
+| Update | `index.html` → change `team-1.jpg` to `homepage-who-we-serve-general-contractor.webp` |
+
+### SEO-Friendly Naming Convention
+
+```
+[page]-[section]-[descriptor].webp
+```
+
+Examples:
+- `homepage-hero-step-into-excellence.webp`
+- `homepage-who-we-serve-general-contractor.webp`
+- `about-experience-larry-advantage.webp`
+- `services-budgeting-specification.webp`
+
+### Page Index
+
+| Letter | Page | Images |
+|--------|------|--------|
+| **A** | Homepage | A1-A21 |
+| **B** | About | B1-B5 |
+| **C** | Our Work | C1-C4 |
+| **D** | Services | D1-D10 |
+| **E** | Products | E1-E5 |
+| **F** | Client Details | F1-F12 |
+| **G** | Our Clients Landing | G1-G7 |
+| **H** | Team & Careers | H1-H6 |
+| **I** | Subcontractors | I1-I2 |
+
+### Resize Constraints
+
+1. **Never stretch** - aspect ratio always maintained (use `cover` fit)
+2. **Max 15% enlargement** - warn if source too small (causes pixelation)
+3. **Match target dimensions** - output matches stock image size exactly
+
+### Utility Scripts
+
+Located in `scripts/`:
+
+#### `analyze-images.mjs`
+Analyzes source image dimensions and checks compatibility with target sizes.
+
+```bash
+node scripts/analyze-images.mjs
+```
+
+#### `resize-demo.mjs`
+Generates visual test outputs demonstrating fit modes and crop positions.
+
+```bash
+node scripts/resize-demo.mjs
+```
+
+Outputs saved to `new-build/assets/img/resize-tests/`
+
+#### `resize-test.mjs`
+Interactive resize testing with specific source/target combinations.
+
+```bash
+node scripts/resize-test.mjs <source-image> <target-image> [--positions]
+```
+
+### Image Processing Function
+
+```javascript
+import sharp from 'sharp';
+
+async function replaceImage(sourceFile, targetFile, options = {}) {
+  const { position = 'center', quality = 85 } = options;
+
+  // Get target dimensions from existing stock image
+  const targetMeta = await sharp(targetFile).metadata();
+  const sourceMeta = await sharp(sourceFile).metadata();
+
+  // Check enlargement constraint (max 15%)
+  const scaleW = targetMeta.width / sourceMeta.width;
+  const scaleH = targetMeta.height / sourceMeta.height;
+  const coverScale = Math.max(scaleW, scaleH);
+
+  if (coverScale > 1.15) {
+    console.warn(`⚠️ Source requires ${(coverScale * 100).toFixed(0)}% scale (exceeds 15% limit)`);
+  }
+
+  // Determine position value
+  const posValue = position === 'attention' ? sharp.strategy.attention
+                 : position === 'entropy' ? sharp.strategy.entropy
+                 : position;
+
+  // Process and replace
+  await sharp(sourceFile)
+    .resize({
+      width: targetMeta.width,
+      height: targetMeta.height,
+      fit: 'cover',
+      position: posValue,
+    })
+    .webp({ quality })
+    .toFile(targetFile.replace(/\.\w+$/, '.webp'));
+}
+```
+
+### Source Image Locations
+
+- **High-res professional**: `new-larrysinteriors-com/Assets/Project Gallery/zKayla Hall Photos/` (3500-5400px)
+- **Healthcare**: `new-larrysinteriors-com/Assets/Project Gallery/Everest Rehab/` (4000×3000)
+- **Education**: `new-larrysinteriors-com/Assets/Project Gallery/Panola College/` (1100×825)
+- **Hospitality**: `new-larrysinteriors-com/Assets/Project Gallery/Thomas Hotel/`
+- **Pre-selected**: `new-larrysinteriors-com/Assets/Project Gallery/Modules/`
+
+### Target Dimensions Quick Reference
+
+| Size | Use Case |
+|------|----------|
+| 1920×800 | Hero carousel |
+| 800×500 | Large section images |
+| 600×400 | Product cards |
+| 600×350 | Portfolio tabs |
+| 600×250 | Homepage product cards |
+| 500×600 | Portrait content (most common) |
+| 400×400 | Service/client cards (square) |
+| 400×200 | Gallery strip |
+| 300×400 | Team photos |
+| 300×300 | "Who We Serve" cards |
