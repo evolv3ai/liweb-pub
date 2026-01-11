@@ -40,12 +40,15 @@
 
         // Desktop: Make dropdown parent links clickable (navigate instead of toggle)
         // Mobile uses the "Our Products/Services/Clients" links inside dropdown
-        $('.navbar .nav-link.dropdown-toggle').on('click', function (e) {
-            if ($(window).width() >= 992) {
-                e.preventDefault();
-                e.stopImmediatePropagation();
-                window.location.href = $(this).attr('href');
-            }
+        // Using capture phase to intercept before Bootstrap's delegated handler
+        document.querySelectorAll('.navbar .nav-link.dropdown-toggle').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                if (window.innerWidth >= 992) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.location.href = this.getAttribute('href');
+                }
+            }, true); // capture phase
         });
 
         // Facts counter
