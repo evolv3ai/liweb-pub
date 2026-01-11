@@ -42,6 +42,8 @@
         // Mobile uses the "Our Products/Services/Clients" links inside dropdown
         $('.navbar .nav-link.dropdown-toggle').on('click', function (e) {
             if ($(window).width() >= 992) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
                 window.location.href = $(this).attr('href');
             }
         });
