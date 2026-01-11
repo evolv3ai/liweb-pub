@@ -40,6 +40,16 @@ Author:         https://themeforest.net/user/designsninja/portfolio
     --dark: #111212;
     --light-dark:#161616;
 }
+
+/* Custom text selection colors */
+::selection {
+    background-color: var(--primary);
+    color: var(--light);
+}
+::-moz-selection {
+    background-color: var(--primary);
+    color: var(--light);
+}
 .text-primary{color: var(--primary)!important;}
 .btn-primary{background-color: var(--primary)!important;border-color: var(--primary)!important;border-radius: 0;}
 .border-primary{border-color: var(--primary)!important;}
@@ -60,8 +70,11 @@ Author:         https://themeforest.net/user/designsninja/portfolio
 .bg-light > .container p,
 .bg-light > .container > .text-center p,
 .bg-light > .container > .row > div > p,
-.bg-light > .container > .row > div > .col-lg-6 p {
+.bg-light > .container > .row > div > .col-lg-6 p,
+.bg-light p {
     color: var(--dark);
+    background: transparent !important;
+    background-color: transparent !important;
 }
 .bg-light > .container h1,
 .bg-light > .container h2,
