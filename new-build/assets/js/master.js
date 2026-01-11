@@ -3,6 +3,19 @@
 * JS Script
 */
 
+// Desktop: Make dropdown parent links clickable
+// Must run before Bootstrap initializes - uses capture phase
+document.addEventListener('click', function(e) {
+    if (window.innerWidth >= 992) {
+        var link = e.target.closest('.navbar .nav-link.dropdown-toggle');
+        if (link && link.getAttribute('href')) {
+            e.stopPropagation();
+            e.preventDefault();
+            window.location.href = link.getAttribute('href');
+        }
+    }
+}, true);
+
 (function ($) {
     "use strict";
 
@@ -38,18 +51,6 @@
             return false;
         });
 
-        // Desktop: Dispose Bootstrap dropdown so links navigate normally
-        // CSS hover handles showing dropdown on desktop
-        // Mobile keeps dropdown behavior for tap-to-open
-        if (window.innerWidth >= 992) {
-            document.querySelectorAll('.navbar .nav-link.dropdown-toggle').forEach(function(link) {
-                var dropdown = bootstrap.Dropdown.getInstance(link);
-                if (dropdown) {
-                    dropdown.dispose();
-                }
-                link.removeAttribute('data-bs-toggle');
-            });
-        }
 
         // Facts counter
         $('[data-toggle="counter-up"]').counterUp({
