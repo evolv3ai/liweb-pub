@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Hero Image Test | Larry's Interiors</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/master.css" rel="stylesheet">
+    <style>
+        .test-header {
+            background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url('assets/img/hero_01_400.jpg') center center no-repeat;
+            background-size: cover;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .controls {
+            background: #222;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .controls label {
+            color: #fff;
+            margin-right: 15px;
+        }
+        .controls select, .controls input {
+            padding: 8px 12px;
+            margin-right: 20px;
+            min-width: 150px;
+        }
+        .info-box {
+            background: rgba(0,0,0,0.8);
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .info-box h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .section-label {
+            background: #333;
+            color: #fff;
+            padding: 10px 20px;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-dark">
+
+    <!-- Controls -->
+    <div class="controls">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-auto">
+                    <label>Image:</label>
+                    <select id="imageSelect">
+                        <optgroup label="Original Template (16:9)">
+                            <option value="assets/img/carousel-1.jpg">carousel-1.jpg (1920x1080)</option>
+                            <option value="assets/img/carousel-2.jpg">carousel-2.jpg (1920x1080)</option>
+                        </optgroup>
+                        <optgroup label="Hero Images (Wide Banner)">
+                            <option value="assets/img/hero_01.jpg">hero_01.jpg (1440x400)</option>
+                            <option value="assets/img/hero_02.jpg">hero_02.jpg (1440x400)</option>
+                            <option value="assets/img/hero_03.jpg">hero_03.jpg (1617x499)</option>
+                            <option value="assets/img/hero_04.jpg">hero_04.jpg (1617x499)</option>
+                            <option value="assets/img/hero_05.jpg">hero_05.jpg (1617x499)</option>
+                            <option value="assets/img/hero_06.jpg">hero_06.jpg (1617x499)</option>
+                            <option value="assets/img/hero_07.jpg">hero_07.jpg (1617x499)</option>
+                            <option value="assets/img/hero_08.jpg">hero_08.jpg (1617x499)</option>
+                            <option value="assets/img/hero_09.jpg">hero_09.jpg (1617x499)</option>
+                            <option value="assets/img/hero_10.jpg">hero_10.jpg (1617x499)</option>
+                            <option value="assets/img/hero_11.jpg">hero_11.jpg (1617x499)</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <label>background-size:</label>
+                    <select id="sizeSelect">
+                        <option value="cover" selected>cover (current)</option>
+                        <option value="contain">contain</option>
+                        <option value="100% 100%">100% 100% (stretch)</option>
+                        <option value="100% auto">100% auto</option>
+                        <option value="auto 100%">auto 100%</option>
+                        <option value="auto">auto (natural)</option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <label>background-position:</label>
+                    <select id="positionSelect">
+                        <option value="center center" selected>center center</option>
+                        <option value="top center">top center</option>
+                        <option value="bottom center">bottom center</option>
+                        <option value="left center">left center</option>
+                        <option value="right center">right center</option>
+                        <option value="top left">top left</option>
+                        <option value="top right">top right</option>
+                        <option value="bottom left">bottom left</option>
+                        <option value="bottom right">bottom right</option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <label>Height:</label>
+                    <select id="heightSelect">
+                        <option value="200px">200px</option>
+                        <option value="300px" selected>300px</option>
+                        <option value="400px">400px</option>
+                        <option value="500px">500px</option>
+                        <option value="50vh">50vh (half screen)</option>
+                        <option value="75vh">75vh</option>
+                        <option value="100vh">100vh (full screen)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Header -->
+    <div class="test-header" id="testHeader">
+        <div class="info-box">
+            <h2>Test Hero Image</h2>
+            <p id="currentSettings">cover | center center | 300px</p>
+        </div>
+    </div>
+
+    <!-- Reference: Current Site Header Style -->
+    <p class="section-label">Reference: How it looks on actual pages (with py-5 padding)</p>
+    <div class="container-fluid page-header py-5 mb-0" id="referenceHeader" style="background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url('assets/img/carousel-1.jpg') center center no-repeat; background-size: cover;">
+        <div class="container py-5">
+            <h1 class="display-1 text-white">Page Title</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb text-uppercase mb-0">
+                    <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
+                    <li class="breadcrumb-item text-primary active">Current Page</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        const testHeader = document.getElementById('testHeader');
+        const referenceHeader = document.getElementById('referenceHeader');
+        const imageSelect = document.getElementById('imageSelect');
+        const sizeSelect = document.getElementById('sizeSelect');
+        const positionSelect = document.getElementById('positionSelect');
+        const heightSelect = document.getElementById('heightSelect');
+        const currentSettings = document.getElementById('currentSettings');
+
+        function updateHeader() {
+            const image = imageSelect.value;
+            const size = sizeSelect.value;
+            const position = positionSelect.value;
+            const height = heightSelect.value;
+
+            const bgStyle = `linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url('${image}') ${position} no-repeat`;
+
+            testHeader.style.background = bgStyle;
+            testHeader.style.backgroundSize = size;
+            testHeader.style.minHeight = height;
+
+            referenceHeader.style.background = bgStyle;
+            referenceHeader.style.backgroundSize = size;
+
+            currentSettings.textContent = `${size} | ${position} | ${height}`;
+        }
+
+        imageSelect.addEventListener('change', updateHeader);
+        sizeSelect.addEventListener('change', updateHeader);
+        positionSelect.addEventListener('change', updateHeader);
+        heightSelect.addEventListener('change', updateHeader);
+    </script>
+
+</body>
+</html>

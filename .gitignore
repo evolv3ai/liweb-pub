@@ -31,3 +31,14 @@ node_modules/
 
 # Large files (exceed GitHub 100MB limit)
 new-larrysinteriors-com/Assets/Project Gallery/Modules/*.psd
+*.psd
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.avi
+*.mkv
+
+# Large asset directories (keep local, not in repo)
+new-larrysinteriors-com/Assets/PSDs/
+new-larrysinteriors-com/LI Site Folder/

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Color Palette | Larry's Interiors</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #1a1a1a;
+            color: #f8f8f8;
+            padding: 40px;
+        }
+        h1 {
+            font-family: "Albert Sans", sans-serif;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        h2 {
+            font-family: "Albert Sans", sans-serif;
+            margin: 40px 0 20px;
+            font-size: 1.5rem;
+            color: #8B1A1A;
+        }
+        .subtitle {
+            color: #888;
+            margin-bottom: 40px;
+        }
+        .palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .color-card {
+            width: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #222;
+        }
+        .color-swatch {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .color-info {
+            padding: 15px;
+        }
+        .color-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .color-values {
+            font-size: 12px;
+            color: #999;
+            font-family: monospace;
+        }
+        .color-values span {
+            display: block;
+            margin: 2px 0;
+        }
+        .copy-btn {
+            background: #333;
+            border: none;
+            color: #fff;
+            padding: 5px 10px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-size: 11px;
+            border-radius: 3px;
+        }
+        .copy-btn:hover {
+            background: #8B1A1A;
+        }
+        .css-vars {
+            background: #111;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+        .css-vars .comment { color: #666; }
+        .css-vars .prop { color: #8B1A1A; }
+        .css-vars .value { color: #A52A2A; }
+    </style>
+</head>
+<body>
+
+    <h1>Larry's Interiors Color Palette</h1>
+    <p class="subtitle">Brand colors extracted from the template with complementary grays</p>
+
+    <h2>Primary Brand Colors</h2>
+    <div class="palette">
+        <div class="color-card">
+            <div class="color-swatch" style="background: #8B1A1A; color: #fff;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Primary</div>
+                <div class="color-values">
+                    <span>HEX: #8B1A1A</span>
+                    <span>RGB: 139, 26, 26</span>
+                    <span>HSL: 0°, 68%, 32%</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#8B1A1A')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #A52A2A; color: #fff;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Primary Light</div>
+                <div class="color-values">
+                    <span>HEX: #A52A2A</span>
+                    <span>RGB: 165, 42, 42</span>
+                    <span>HSL: 0°, 59%, 41%</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#A52A2A')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #6B1414; color: #fff;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Primary Dark</div>
+                <div class="color-values">
+                    <span>HEX: #6B1414</span>
+                    <span>RGB: 107, 20, 20</span>
+                    <span>HSL: 0°, 69%, 25%</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#6B1414')">Copy HEX</button>
+            </div>
+        </div>
+    </div>
+
+    <h2>Dark Theme Colors</h2>
+    <div class="palette">
+        <div class="color-card">
+            <div class="color-swatch" style="background: #111212; color: #fff;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Dark (Background)</div>
+                <div class="color-values">
+                    <span>HEX: #111212</span>
+                    <span>RGB: 17, 18, 18</span>
+                    <span>HSL: 180°, 3%, 7%</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#111212')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #161616; color: #fff;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Light Dark (Footer)</div>
+                <div class="color-values">
+                    <span>HEX: #161616</span>
+                    <span>RGB: 22, 22, 22</span>
+                    <span>HSL: 0°, 0%, 9%</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#161616')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #F8F8F8; color: #111;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Light (Text/BG)</div>
+                <div class="color-values">
+                    <span>HEX: #F8F8F8</span>
+                    <span>RGB: 248, 248, 248</span>
+                    <span>HSL: 0°, 0%, 97%</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#F8F8F8')">Copy HEX</button>
+            </div>
+        </div>
+    </div>
+
+    <h2>Complementary Grays</h2>
+    <div class="palette">
+        <div class="color-card">
+            <div class="color-swatch" style="background: #0A0A0A; color: #fff;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Gray 950 (Darkest)</div>
+                <div class="color-values">
+                    <span>HEX: #0A0A0A</span>
+                    <span>RGB: 10, 10, 10</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#0A0A0A')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #1C1C1C; color: #fff;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Gray 900</div>
+                <div class="color-values">
+                    <span>HEX: #1C1C1C</span>
+                    <span>RGB: 28, 28, 28</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#1C1C1C')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #2A2A2A; color: #fff;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Gray 800</div>
+                <div class="color-values">
+                    <span>HEX: #2A2A2A</span>
+                    <span>RGB: 42, 42, 42</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#2A2A2A')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #3D3D3D; color: #fff;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Gray 700</div>
+                <div class="color-values">
+                    <span>HEX: #3D3D3D</span>
+                    <span>RGB: 61, 61, 61</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#3D3D3D')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #555555; color: #fff;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Gray 600</div>
+                <div class="color-values">
+                    <span>HEX: #555555</span>
+                    <span>RGB: 85, 85, 85</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#555555')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #717171; color: #fff;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Gray 500</div>
+                <div class="color-values">
+                    <span>HEX: #717171</span>
+                    <span>RGB: 113, 113, 113</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#717171')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #8F8F8F; color: #111;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Gray 400</div>
+                <div class="color-values">
+                    <span>HEX: #8F8F8F</span>
+                    <span>RGB: 143, 143, 143</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#8F8F8F')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #ABABAB; color: #111;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Gray 300</div>
+                <div class="color-values">
+                    <span>HEX: #ABABAB</span>
+                    <span>RGB: 171, 171, 171</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#ABABAB')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #C7C7C7; color: #111;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Gray 200</div>
+                <div class="color-values">
+                    <span>HEX: #C7C7C7</span>
+                    <span>RGB: 199, 199, 199</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#C7C7C7')">Copy HEX</button>
+            </div>
+        </div>
+        <div class="color-card">
+            <div class="color-swatch" style="background: #E3E3E3; color: #111;">Aa</div>
+            <div class="color-info">
+                <div class="color-name">Gray 100</div>
+                <div class="color-values">
+                    <span>HEX: #E3E3E3</span>
+                    <span>RGB: 227, 227, 227</span>
+                </div>
+                <button class="copy-btn" onclick="copyColor('#E3E3E3')">Copy HEX</button>
+            </div>
+        </div>
+    </div>
+
+    <h2>CSS Variables</h2>
+    <div class="css-vars">
+        <span class="comment">/* Larry's Interiors - Brand Colors */</span><br>
+        <span class="prop">--primary:</span> <span class="value">#8B1A1A;</span><br>
+        <span class="prop">--primary-light:</span> <span class="value">#A52A2A;</span><br>
+        <span class="prop">--primary-dark:</span> <span class="value">#6B1414;</span><br><br>
+        <span class="comment">/* Theme Colors */</span><br>
+        <span class="prop">--dark:</span> <span class="value">#111212;</span><br>
+        <span class="prop">--light-dark:</span> <span class="value">#161616;</span><br>
+        <span class="prop">--light:</span> <span class="value">#F8F8F8;</span><br><br>
+        <span class="comment">/* Gray Scale */</span><br>
+        <span class="prop">--gray-950:</span> <span class="value">#0A0A0A;</span><br>
+        <span class="prop">--gray-900:</span> <span class="value">#1C1C1C;</span><br>
+        <span class="prop">--gray-800:</span> <span class="value">#2A2A2A;</span><br>
+        <span class="prop">--gray-700:</span> <span class="value">#3D3D3D;</span><br>
+        <span class="prop">--gray-600:</span> <span class="value">#555555;</span><br>
+        <span class="prop">--gray-500:</span> <span class="value">#717171;</span><br>
+        <span class="prop">--gray-400:</span> <span class="value">#8F8F8F;</span><br>
+        <span class="prop">--gray-300:</span> <span class="value">#ABABAB;</span><br>
+        <span class="prop">--gray-200:</span> <span class="value">#C7C7C7;</span><br>
+        <span class="prop">--gray-100:</span> <span class="value">#E3E3E3;</span><br>
+    </div>
+
+    <script>
+        function copyColor(hex) {
+            navigator.clipboard.writeText(hex).then(() => {
+                alert('Copied: ' + hex);
+            });
+        }
+    </script>
+
+</body>
+</html>
