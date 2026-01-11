@@ -38,6 +38,14 @@
             return false;
         });
 
+        // Desktop: Make dropdown parent links clickable (navigate instead of toggle)
+        // Mobile uses the "Our Products/Services/Clients" links inside dropdown
+        $('.navbar .nav-link.dropdown-toggle').on('click', function (e) {
+            if ($(window).width() >= 992) {
+                window.location.href = $(this).attr('href');
+            }
+        });
+
         // Facts counter
         $('[data-toggle="counter-up"]').counterUp({
             delay: 10,
